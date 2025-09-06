@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bot Control Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">Панель управления ботом</h1>
+
+        <div class="section">
+            <h2>📈 Риск-менеджмент</h2>
+            <div class="setting">
+                <label for="leverage">Плечо: <span id="leverage-value">13</span>x</label>
+                <input type="range" id="leverage" min="1" max="125" step="1" value="13">
+            </div>
+            <div class="setting">
+                <label for="base_risk_percent">Базовый риск: <span id="base_risk_percent-value">1.5</span>%</label>
+                <input type="range" id="base_risk_percent" min="0.1" max="5" step="0.1" value="1.5">
+            </div>
+            <div class="setting">
+                <label for="min_rr_ratio">Мин. R:R: 1:<span id="min_rr_ratio-value">1.5</span></label>
+                <input type="range" id="min_rr_ratio" min="0.5" max="5" step="0.1" value="1.5">
+            </div>
+            <div class="setting">
+                <label for="max_open_positions">Макс. открытых позиций</label>
+                <input type="number" id="max_open_positions" min="1" max="20" value="4">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🚦 Фильтры стратегии</h2>
+            <div class="setting toggle">
+                <span>Фильтр тренда BTC</span>
+                <label class="switch">
+                    <input type="checkbox" id="btc_trend_filter_enabled" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+             <div class="setting toggle">
+                <span>AI-фильтр консолидации</span>
+                <label class="switch">
+                    <input type="checkbox" id="ai_consolidation_filter_enabled" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting toggle">
+                <span>Фильтр Multi-TF тренда</span>
+                <label class="switch">
+                    <input type="checkbox" id="multi_tf_trend_filter_enabled" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting toggle">
+                <span>Фильтр корреляции</span>
+                <label class="switch">
+                    <input type="checkbox" id="correlation_filter_enabled" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+             <div class="setting toggle">
+                <span>Реверс портфеля</span>
+                <label class="switch">
+                    <input type="checkbox" id="enable_portfolio_reversal" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting toggle">
+                <span>Вход по моментуму</span>
+                <label class="switch">
+                    <input type="checkbox" id="enable_confidence_momentum" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
